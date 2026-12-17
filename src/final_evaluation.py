@@ -128,8 +128,9 @@ def run_stage8_final_evaluation() -> Dict[str, Any]:
     generate_stage8_figure(y_test.to_numpy(), y_prob_test, test_metrics)
 
     # Prepare clean sample records from Validation (never from Test) and Train medians for app UI
-    val_legit_idx = y_val[y_val == 0].index[0]
-    val_fraud_idx = y_val[y_val == 1].index[0]
+    y_prob_val = final_pipeline.predict_proba(X_val)[:, 1]
+    val_legit_idx = y_val[(y_val == 0) & (y_prob_val < SELECTED_THRESHOLD)].index[0]
+    val_fraud_idx = y_val[(y_val == 1) & (y_prob_val >= SELECTED_THRESHOLD)].index[0]
     sample_transactions = {
         "Legitimate Sample (Validation)": {
             col: float(X_val.loc[val_legit_idx, col]) for col in FEATURE_COLUMNS
