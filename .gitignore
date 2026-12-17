@@ -7,8 +7,8 @@ env/
 data/*.csv
 data/*.zip
 
-# Saved large model artifacts (optional: keep tracked or ignore large binaries as needed)
-# models/*.joblib
+# Intermediate tuning bundles (keep final selected model in models/)
+models/stage6_*.joblib
 
 # Python cache
 __pycache__/
